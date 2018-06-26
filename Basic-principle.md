@@ -1,7 +1,9 @@
 # Z-pixels and signatures
 
-# Classification
+# Preprocessing and Principal component analysis
 
-# Organisms
+# Training
+
+# Classification
 
 # Segmentation
