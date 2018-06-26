@@ -2,8 +2,8 @@
 * [Install](https://github.com/Lab513/Zcells/wiki/Installation-and-Setup)
 * [How to use](https://github.com/Lab513/Zcells/wiki/Basic-principle)
   * [SVMs / Random Forests](https://github.com/Lab513/Zcells/wiki/SVMs-&-Random-Forests)
+  * Training sets
   * Training
-  * Training GUI
   * Prediction
   * Prediction GUI
 * Going further: Segmentation
