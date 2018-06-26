@@ -4,6 +4,6 @@
 
 # Training
 
-# Classification
+# Prediction
 
 # Segmentation
