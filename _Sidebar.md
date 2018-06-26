@@ -2,7 +2,7 @@
 * [Install](https://github.com/Lab513/Zcells/wiki/Installation-and-Setup)
 * [How to use](https://github.com/Lab513/Zcells/wiki/Basic-principle)
   * [SVMs / Random Forests](https://github.com/Lab513/Zcells/wiki/SVMs-&-Random-Forests)
-  * Training sets
+  * [Training sets](https://github.com/Lab513/Zcells/wiki/Training-sets)
   * Training
   * Prediction
   * Prediction GUI
