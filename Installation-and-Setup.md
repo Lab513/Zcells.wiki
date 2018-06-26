@@ -7,6 +7,7 @@ The following toolboxes are necessary to run the program:
 * Statistics and Machine Learning Toolbox
 * Parallel Computing Toolbox (If you plan on running functions in parallel [recommended])
 * Image Processing Toolbox (If you plan on using preprocessing operations)
+* Instrument Control Toolbox (If you plan on using the server/client prediction framework [Under development])
 
 # Directory structure
 The directory is separated into two main folders, training and prediction. We try as much as possible to keep related files in those two folders: 
