@@ -1,5 +1,7 @@
 To "install" this program, you just need to [clone the Zcells git repository](https://help.github.com/articles/cloning-a-repository/) onto your system, download releases, or download the archive. We recommend cloning as updates and bug fixes would be easier to keep up with. 
 
+You should be aware that there are two branches, one for SVM-based and one for Random Forest-based classification. You can switch between the branches pretty easily with git or Github Desktop.
+
 # Matlab version / Toolboxes
 This program has been under (kind of) constant development since 2015, and we were using Matlab R2014b at the time. We didn't have any major issue every time we upgraded to a newer version of Matlab. As of this writing, the program is running fine on R2017b, and any matlab version between R2016a and R2018a should work fine. It has been extensively tested on Windows and Linux, and seems to also run fine on Mac.
 
