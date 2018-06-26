@@ -1,5 +1,6 @@
 * [Home](https://github.com/Lab513/Zcells/wiki)
 * [Install](https://github.com/Lab513/Zcells/wiki/Installation-and-Setup)
+* [Z-stacks](https://github.com/Lab513/Zcells/wiki/Z-stacks)
 * [How to use](https://github.com/Lab513/Zcells/wiki/Basic-principle)
   * [SVMs / Random Forests](https://github.com/Lab513/Zcells/wiki/SVMs-&-Random-Forests)
   * [Training sets](https://github.com/Lab513/Zcells/wiki/Training-sets)
