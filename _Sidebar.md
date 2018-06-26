@@ -3,7 +3,7 @@
 * [How to use](https://github.com/Lab513/Zcells/wiki/Basic-principle)
   * [SVMs / Random Forests](https://github.com/Lab513/Zcells/wiki/SVMs-&-Random-Forests)
   * [Training sets](https://github.com/Lab513/Zcells/wiki/Training-sets)
-  * Training
+  * [Training](https://github.com/Lab513/Zcells/wiki/Training)
   * Prediction
   * Prediction GUI
 * Going further: Segmentation
