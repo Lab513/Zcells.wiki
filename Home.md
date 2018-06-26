@@ -23,7 +23,7 @@ But we also get very good results on agar pads or glass slides:
 Another point is that the parameter space of our software is pretty large and we could only explore it in details for a handful of problems for which we could easily acquire new stacks, namely bacteria in mother machines and to a lesser extent bacteria on agar pads. The other results were obtained with pretty much default parameters.
 
 # Getting started
-* First of all, install our software.
+* First of all, [install Zcells.](https://github.com/Lab513/Zcells/wiki)
 * Then, acquire z-stacks for training.
 * Train and evaluate.
 * Predict!
