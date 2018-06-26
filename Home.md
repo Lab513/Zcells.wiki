@@ -25,8 +25,9 @@ Another point is that the parameter space of our software is pretty large and we
 # Getting started
 * First of all, [install Zcells.](https://github.com/Lab513/Zcells/wiki/Installation-and-Setup)
 * Then, acquire [z-stacks](https://github.com/Lab513/Zcells/wiki/Z-stacks) for training.
-* Train and evaluate.
-* Predict!
+* [Create training sets](https://github.com/Lab513/Zcells/wiki/Training-sets)
+* [Train and evaluate.](https://github.com/Lab513/Zcells/wiki/Training)
+* [Predict!](https://github.com/Lab513/Zcells/wiki/Prediction)
 * Towards segmentation.
 
 
