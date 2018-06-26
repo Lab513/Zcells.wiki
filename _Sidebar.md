@@ -4,6 +4,5 @@
   * [SVMs / Random Forests](https://github.com/Lab513/Zcells/wiki/SVMs-&-Random-Forests)
   * [Training sets](https://github.com/Lab513/Zcells/wiki/Training-sets)
   * [Training](https://github.com/Lab513/Zcells/wiki/Training)
-  * Prediction
-  * Prediction GUI
+  * [Prediction](https://github.com/Lab513/Zcells/wiki/Prediction)
 * Going further: Segmentation
