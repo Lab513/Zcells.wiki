@@ -6,4 +6,5 @@
     * [Training set construction GUI](https://github.com/Lab513/Zcells/wiki/Training-set-GUI)
   * [Training](https://github.com/Lab513/Zcells/wiki/Training)
   * [Prediction](https://github.com/Lab513/Zcells/wiki/Prediction)
+    * https://github.com/Lab513/Zcells/wiki/Prediction-GUI
 * Going further: Segmentation
