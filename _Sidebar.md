@@ -1,5 +1,5 @@
 * Home
-* Getting started
+* Install
 * How to use
   * Training
   * Training GUI
