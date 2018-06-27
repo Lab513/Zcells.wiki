@@ -25,8 +25,24 @@ The "remove class" button completely removes the class from the entire training 
 The list box is used to select which class is currently being [labelled](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#add--remove-pixels-labelling). Classes can be [modified](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#classes-manipulations) by double-clicking them.
 
 ## Preprocessing
+The 4th element is dedicated to preprocessing operations: Image processing operations that will be applied, frame by frame, to the stacks before training and prediction. By default there is a single "Intensity" operation (i.e. no operation is applied to the frames, the intensity of the z-pixels is used). There must be at least one operation in the list box.
+
+The results of the operation selected in the list box will be displayed on the left. Note that this is probably not the best way to analyze the results of the different operations, especially if you are using particularly complex custom functions. I would advise that you evaluate those independently before using them.
+
+The "add" button calls a GUI to append a new operation to the list.
+
+The "remove" button removes the currently selected operation.
+
+The "load from set" button opens a file selection window: You can select a training set that was saved to disk, and the operations from that set will be loaded. (Useful if you have found a series of operations that work well for your application.)  
 
 ## Add / remove pixels (labelling)
+The 5th element is for labelling regions in the stacks for training. Once you have added at least one stack and one class, you can start adding and removing labels.
+
+The "append pixels" button switches on the regions selection tool. You can click on the frame displayed to the left to create a new region that will be labelled as the currently-selected class. To close the region you can (1) right-click (2) click on the first node of the region. You can then double click inside the ROI to confirm the selection. For more info on this selection mode, see the [dedicated matlab page](https://www.mathworks.com/help/images/ref/roipoly.html#mw_826b4f37-e92a-4a20-ab6f-c2aa6d12d500).
+
+The "remove pixels" button behaves similarly to the "append pixels" one, except that it removes the label of the currently-selected class from the region drawn by the user.
+
+Matlab's built-in region selection tool is not super user-friendly, but it gets the job done. For faster set construction, check out [morphology](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#mathematical-morphology) and [boolean](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#boolean-operations) operations. You can also use other softwares that are more "drawing friendly" like illustrator, inkscape, photoshop etc... to produce "mask" tiff files and [import them](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#other-operations). 
 
 # Classes manipulations
 ## Main class attributes
