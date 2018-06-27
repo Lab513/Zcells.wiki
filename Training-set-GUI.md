@@ -52,7 +52,10 @@ A region can have several labels. While this would dramatically reduce the class
 # Classes editing
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Edit_class_GUI.png)
 
-When double clicking on a class name in the classes listbox of the main GUI window, an "Edit class" GUI pops up. This windoews allows for general class editing as well as regions operations to be applied to the whole class.
+When double clicking on a class name in the classes listbox of the main GUI window, an "Edit class" GUI pops up. This windoews allows for general class editing as well as regions operations to be applied to the whole class. 
+
+Most of operations have an "apply to all stacks" option that will pop up. It will determine whether the operation will be applied to the class in all stacks, or only the current stack.
+
 ## Main class attributes
 Both the name and the color of the class can be modified. The color can be specified as any of matlab's [single-letter color shortcuts](https://www.mathworks.com/help/matlab/ref/colorspec.html) or an [hexadecimal color code](https://htmlcolorcodes.com/) (must start with a '#' sign).
 
@@ -62,16 +65,32 @@ An important aspect of training set construction is hierarchy. By ticking the "i
 
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/hierarchy.svg.png)
 
-The hierarchy dictates which classes the classifiers are going to be trained against, and what data is going to be transferred to which classifier during prediction. Here we call siblings all classes that have the same parent class. A classifier is trained for each siblings group. Then during prediction, z-pixels data is fed to the classifier for the first-level siblings (all classes that do not have a parent class). Then, depending on what each z-pixel is predicted to be, the z-pixel data is passed down to the relevant classifiers for the level 2 sibling groups. The process continues until all z-pixels have reached the ends, or leaves, of the tree. In the tree example given in the image above, a specific z-pixel can be classified as part of classes 1, 5, and 11 at the same time, but not classes 1 and 2, or 2 and 3 at the same time.
+The hierarchy dictates which classes the classifiers are going to be trained against, and what data is going to be transferred to which classifier during prediction. Here we call siblings all classes that have the same parent class. A classifier is trained for each siblings group. Then during prediction, z-pixels data is fed to the classifier for the first-level siblings (all classes that do not have a parent class). Then, depending on what each z-pixel is predicted to be, the z-pixel data is passed down to the relevant classifiers for the level 2 sibling groups. The process continues until all z-pixels have reached the ends, or leaves, of the tree. In the tree example given in the image above, a specific z-pixel can be classified as part of classes 1, 5, and 11 at the same time, but not classes 1 and 2, or 3 and 4 at the same time.
 This type of hierarchical structure can greatly speed up classification in cases where a large portion of the image is easy to classify as "not cells" for example, and then the rest of the z-pixels are sub-classified into different cell types or regions.
 
-If the user does not bother constructing a hierarchy tree, all classes will be considered first level siblings and only one all-encompassing classifier will be trained.
+If the user does not construct a hierarchy tree, all classes will be considered first level siblings and only one all-encompassing classifier will be trained.
+
+Use the "show tree" button in the [classes section](#classes) of the main window to show what the current hierarchy looks like.
 
 ## Mathematical morphology
-## Boolean operations
-## Other operations
+* Erode: Morphological erosion. This operation will basically "shrink" the class by however many pixels the user specifies in the pop-up box. See [imerode](https://www.mathworks.com/help/images/ref/imerode.html) for more details. (structuring element is a disk)
+* Dilate: Morphological dilation.  This operation will dilate the class by however many pixels the user specifies in the pop-up box. See [imdilate](https://www.mathworks.com/help/images/ref/imdilate.html) for more details. (structuring element is a disk)
+* Dilate: This operation will keep only contour pixels of the class by however many pixels the user specifies in the pop-up box. (basically an erosion and then a boolean difference)
 
+## Boolean operations
+* Union: This will merge the current class with another one specified by the user in the pop up.
+* Difference: Any region of the current class intersecting with another class specified by the user will be removed.
+* Intersection: Only regions of the current class intersecting with another class specified by the user will be kept.
+* Inversion: invert the regions, all non-labelled parts of the stack will be labelled as current class, all labelled parts are unlabelled.
+
+## Other operations
+* Duplicate: Create a duplicate of current class.
+* Import mask: import a tiff file that will specify what the regions are. You can use this feature for semi-automatically generating training sets if you have access to fluorescence images with the training stacks.
+* Export mask: Export current class regions as a tiff file.
+* Delete class: delete class.
+ 
 # Preprocessing functions
+
 ## Basic operations
 ## Custom functions
 
