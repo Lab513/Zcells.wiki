@@ -29,7 +29,7 @@ The 4th element is dedicated to preprocessing operations: Image processing opera
 
 The results of the operation selected in the list box will be displayed on the left. Note that this is probably not the best way to analyze the results of the different operations, especially if you are using particularly complex custom functions. I would advise that you evaluate those independently before using them.
 
-The "add" button calls a GUI to append a new operation to the list.
+The "add" button calls [a GUI](https://github.com/Lab513/Zcells/wiki/Training-set-GUI/_edit#preprocessing) to append a new operation to the list.
 
 The "remove" button removes the currently selected operation.
 
