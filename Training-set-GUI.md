@@ -33,7 +33,7 @@ The "add" button calls [a GUI](https://github.com/Lab513/Zcells/wiki/Training-se
 
 The "remove" button removes the currently selected operation.
 
-The "load from set" button opens a file selection window: You can select a training set that was saved to disk, and the operations from that set will be loaded. (Useful if you have found a series of operations that work well for your application.)  
+The "load from set" button opens a file selection window: You can select a training set that was [saved to disk](#save), and the operations from that set will be loaded. (Useful if you have found a series of operations that work well for your application.)  
 
 ## Add / remove pixels (labelling)
 The 5th element is for labelling regions in the stacks for training. Once you have added at least one stack and one class, you can start adding and removing labels.
