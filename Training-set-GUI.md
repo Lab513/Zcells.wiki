@@ -19,11 +19,13 @@ This one is pretty straightforward: The slider and the text box allow you to pic
 ## Classes
 The third element is for classes creation, removal and selection. What we call "classes" is the label that is going to be attributed to regions of interest for training. 
 
-When clicking the "add class" button, a window will pop up asking for a name for the new class and what color to use for displaying that class. The color can be any of matlab's [single-letter color shortcuts](https://www.mathworks.com/help/matlab/ref/colorspec.html) or an [hexadecimal color code](https://htmlcolorcodes.com/) (must start with a '#' sign). 
+When clicking the "add class" button, a window will pop up asking for a name for the new class and what color to use for displaying that class. The color can be specified as any of matlab's [single-letter color shortcuts](https://www.mathworks.com/help/matlab/ref/colorspec.html) or an [hexadecimal color code](https://htmlcolorcodes.com/) (must start with a '#' sign). 
 
-The "remove class" button completely removes the class from the entire training set.
+The "show tree" button shows the classes [hierarchy](#hierarchy) tree.
 
-The list box is used to select which class is currently being [labelled](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#add--remove-pixels-labelling). Classes can be [modified](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#classes-manipulations) by double-clicking them.
+The list box is used to select which class is currently being [labelled](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#add--remove-pixels-labelling). Classes can be [modified](#classes-editing) by double-clicking them.
+
+You can toggle the classes visibility using the "visible" checkbox at the bottom of the listbox. Visibility for all classes is toggled. If you need to turn visibility on or off for only one class, see the [classes attributes paragraph below](#main-class-attributes).  
 
 ## Preprocessing
 The 4th element is dedicated to preprocessing operations: Image processing operations that will be applied, frame by frame, to the stacks before training and prediction. By default there is a single "Intensity" operation (i.e. no operation is applied to the frames, the intensity of the z-pixels is used). There must be at least one operation in the list box.
@@ -47,9 +49,24 @@ Matlab's built-in region selection tool is not super user-friendly, but it gets 
 
 A region can have several labels. While this would dramatically reduce the classification accuracy if the labels correspond to competing classes (or as we call them, "siblings"). However, this is to be expected in hierarchical sets, especially between parents and children. For more info on this see [hierarchy](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#hierarchy) below.
 
-# Classes manipulations
+# Classes editing
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Edit_class_GUI.png)
+
+When double clicking on a class name in the classes listbox of the main GUI window, an "Edit class" GUI pops up. This windoews allows for general class editing as well as regions operations to be applied to the whole class.
 ## Main class attributes
+Both the name and the color of the class can be modified. The color can be specified as any of matlab's [single-letter color shortcuts](https://www.mathworks.com/help/matlab/ref/colorspec.html) or an [hexadecimal color code](https://htmlcolorcodes.com/) (must start with a '#' sign).
+
+The visibility of that class in the display area can also be toggled with the "visible" checkbox.
 ## Hierarchy
+An important aspect of training set construction is hierarchy. By ticking the "is child of class" checkbox and selecting a parent class, the user can construct the hierarchy tree.
+
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/hierarchy.svg)
+
+The hierarchy dictates which classes the classifiers are going to be trained against, and what data is going to be transferred to which classifier during prediction. Here we call siblings all classes that have the same parent class. A classifier is trained for each siblings group. Then during prediction, z-pixels data is fed to the classifier for the first-level siblings (all classes that do not have a parent class). Then, depending on what each z-pixel is predicted to be, the z-pixel data is passed down to the relevant classifiers for the level 2 sibling groups. The process continues until all z-pixels have reached the ends, or leaves, of the tree. In the tree example given in the image above, a specific z-pixel can be classified as part of classes 1, 5, and 11 at the same time, but not classes 1 and 2, or 2 and 3 at the same time.
+This type of hierarchical structure can greatly speed up classification in cases where a large portion of the image is easy to classify as "not cells" for example, and then the rest of the z-pixels are sub-classified into different cell types or regions.
+
+If the user does not bother constructing a hierarchy tree, all classes will be considered first level siblings and only one all-encompassing classifier will be trained.
+
 ## Mathematical morphology
 ## Boolean operations
 ## Other operations
