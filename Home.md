@@ -1,7 +1,7 @@
 Welcome to the Zcells wiki! Zcells is a Matlab-based software for classifying transmitted-light microscopy acquisitions.
 In short, different objects in a microscopy image will cause different light patterns in the focal, or Z, direction depending on their shape and physical composition. Our approach is to classify those light patterns in a so called Z-stack, a series of microscopy images of a sample acquired at different focal planes above and below the in-focus point(s) of the objects of interest, to identify parts of the image (like cellular membrane, microfluidic features, different organisms...) for greatly simplified segmentation.
 
-The software is presented in details in the [XX] issue of [journal]:
+The software is presented in details in the [XX] issue of Scientific Reports:
 ...
 
 # Basic principle
