@@ -17,8 +17,10 @@ Once they are satisfied with their choice, they can move on to prediction, where
 We got varying degrees of success with different organisms and microscopy setups, but we typically perform much better than similar types of software.
 
 We get especially good results with microfluidics. Even though our approach is inherently robust to focusing problems, it is possible that the better defined 3D structure of microfluidic samples helps us achieve higher accuracy:
+**[IMG]**
 
 But we also get very good results on agar pads or glass slides:
+**[IMG]**
 
 Another point is that the parameter space of our software is pretty large and we could only explore it in details for a handful of problems for which we could easily acquire new stacks, namely bacteria in mother machines and to a lesser extent bacteria on agar pads. The other results were obtained with pretty much default parameters.
 
