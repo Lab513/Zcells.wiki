@@ -1,5 +1,5 @@
 # Main window
-![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/MainSetWindow.svg)
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/MainSetWindow.png)
 The main window is dedicated to the labelling of elements of interest in the z-stacks. The left part of the interface is dedicated to displaying stacks and labels. The right sidebar is dedicated to the following elements:
 ## Stacks / Sets / Bundles / TIFFs
 First element from the top is stacks loading and switching.
