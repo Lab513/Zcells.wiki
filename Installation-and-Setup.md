@@ -2,6 +2,8 @@ To "install" this program, you just need to [clone the Zcells git repository](ht
 
 You should be aware that there are two branches, one for SVM-based and one for Random Forest-based classification. You can switch between the branches pretty easily with git or Github Desktop.
 
+Depending on the size of your stacks and your training sets, you might run into memory issues. I work on a 32GB system, but I very rarely reach 16GB and often have a bunch of other applications running at the same time, but you might want to buy RAM for your training computer. Prediction typically requires a lot less memory.
+
 # Matlab version / Toolboxes
 This program has been under (kind of) constant development since 2015, and we were using Matlab R2014b at the time. We didn't have any major issue every time we upgraded to a newer version of Matlab. As of this writing, the program is running fine on R2017b, and any matlab version between R2016a and R2018a should work fine. It has been extensively tested on Windows and Linux, and seems to also run fine on Mac.
 
