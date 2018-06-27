@@ -28,4 +28,6 @@ When clicking on the "Add Stack / Set / Bundle" button, a file selection GUI wil
 # Toolbar
 ## Image manipulation
 ## Save
+### Training sets
+### Bundles
 ## Undo/Redo
