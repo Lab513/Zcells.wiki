@@ -20,9 +20,9 @@ The third element is for classes creation, removal and selection. What we call "
 
 When clicking the "add class" button, a window will pop up asking for a name for the new class and what color to use for displaying that class. The color can be any of matlab's [single-letter color shortcuts](https://www.mathworks.com/help/matlab/ref/colorspec.html) or an [hexadecimal color code](https://htmlcolorcodes.com/) (must start with a '#' sign). 
 
-The "remove class" button completely remove the class from the entire training set.
+The "remove class" button completely removes the class from the entire training set.
 
-The list box is used to select which class is currently being labelled. Classes can be modified by [double-clicking](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#classes-manipulations) them.
+The list box is used to select which class is currently being [labelled](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#add--remove-pixels-labelling). Classes can be modified by [double-clicking](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#classes-manipulations) them.
 
 ## Preprocessing
 
