@@ -121,7 +121,10 @@ function output_image = myfunction(input_image)
 function output_image = myfunction(input_image, frame_nb)
 ```
 
-A word of warning though with the "custom function file" option: If you specify a custom function file, make sure that the data extraction will be performed on the same computer, and that you will not move the function file around, or the operation will likely fail during the "run through stack" function execution.
+Note: The frame number is not the absolute index of the frame in the stack, but the number of the frame being fed to the pre-processing routine _after z-stack subsampling has been performed_: It means that, if you were starting off with a stack containing 100 frames, but are subsampling it down to ~10 frames (let's say frames [5, 15, 25, ..., 85, 95]  for simplicity):
+The frame numbers that the custom function would receive would be 1, 2, 3, ..., 9, 10, and not 5, 15, 25 etc...
+
+Finally, a word of warning with the "custom function file" option: If you specify a custom function file, make sure that the data extraction will be performed on the same computer, and that you will not move the function file around, or the operation will likely fail during the "run through stack" function execution.
 
 ### Example
 For example, a function missing from the list of basic operations above is [median filtering](https://en.wikipedia.org/wiki/Median_filter). Median filtering can be very helpful for de-noising images.  It will be added to the GUI in coming updates, but in the meantime you can simply use the matlab function [medfilt2](https://www.mathworks.com/help/images/ref/medfilt2.html) by entering `@medfilt2` in the custom function field, or `@(x) medfilt2(x,[5 5])` if you want to use a 5-by-5 filter size. Or, you could write the following function file:
