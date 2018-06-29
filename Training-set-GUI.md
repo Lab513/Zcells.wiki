@@ -106,7 +106,7 @@ The first 7 choices are common basic preprocessing operations:
 * Laplacian of Gaussian: [Laplacian of Gaussian](https://en.wikipedia.org/wiki/Blob_detection#The_Laplacian_of_Gaussian) / Mexican hat wavelet / Marr-Hildreth operator. hsize is the size of the filter, specified as a numeric scalar or vector. Use a vector to specify the number of rows and columns. If you specify a scalar, h is a square matrix. Sigma is the standard deviation of the Gaussian distribution, specified as a scalar. See [fspecial](https://www.mathworks.com/help/images/ref/fspecial.html) for more info.
 
 ## Custom functions
-In this field, the user can specify anything that can be used as a Matlab [function handle](https://www.mathworks.com/help/matlab/matlab_prog/creating-a-function-handle.html): Either (1) directly a function handle with the '@' sign followed by the name of a function (`@functionname`), (2) an [anonymous function](https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html) (`@(x) functionname(x,parameter1, parameter2)` or `@(x,i) x.*i`), or (3) the path to a function file (`path/to/file.m`). The latter can also be entered by using the '...' button to the right to browse files on your disk.
+In this field, the user can specify anything that can be used as a Matlab [function handle](https://www.mathworks.com/help/matlab/matlab_prog/creating-a-function-handle.html): Either (1) directly a function handle with the '@' sign followed by the name of a function (`@functionname`), (2) an [anonymous function](https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html) (`@(input_frame) functionname(input_frame,parameter1, parameter2)` or `@(input_frame,frame_number) input_frame.*frame_number`), or (3) the path to a function file (`path/to/file.m`). The latter can also be entered by using the '...' button to the right to browse files on your disk.
 
 When providing a custom function, keep in mind the following:
 1. The function must have exactly either one or two inputs: the whole frame, or the whole frame and the frame number. 
@@ -114,11 +114,11 @@ When providing a custom function, keep in mind the following:
 
 Here are the two possible function headers if you are writing your own function file:
 ```matlab
-function output_image = mymedianfilter(input_image) 
+function output_image = myfunction(input_image) 
 ```
 **OR**
 ```matlab
-function output_image = mymedianfilter(input_image, frame_nb)
+function output_image = myfunction(input_image, frame_nb)
 ```
 
 A word of warning though with the "custom function file" option: If you specify a custom function file, make sure that the data extraction will be performed on the same computer, and that you will not move the function file around, or the operation will likely fail during the "run through stack" function execution.
