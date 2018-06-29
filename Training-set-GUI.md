@@ -142,8 +142,9 @@ And then enter `path/to/mymedianfilter.m` in the custom function box. With this 
 
 # Parameters
 ## General
-## SVMs
-## Random Forests
+## Class-specific
+### SVMs
+### Random Forests
 
 # Toolbar
 ## Image manipulation
