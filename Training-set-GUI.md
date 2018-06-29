@@ -91,8 +91,21 @@ Use the "show tree" button in the [classes section](#classes) of the main window
  
 # Preprocessing functions
 
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Preprocessing_GUI.png)
+
+When clicking the "add" button in the Pre-processing region of the main window, the window above will pop up. The user can choose between a number of basic preprocessing operations, or write their own custom function. We have not observed a dramatic improvement in either accuracy or time performance when using those preprocessing operations over just using the intensity of the z-pixels, but the space of possible operations to try is too big for us to be able to try even a fraction of possible combinations. 
+
 ## Basic operations
+The first 7 choices are common basic preprocessing operations:
+* Intensity: No operation, only the pixels' intensity is extracted.
+* Gradient: [Image gradient](https://en.wikipedia.org/wiki/Image_gradient). The methods are described in the matlab page for the [imgradient](https://www.mathworks.com/help/images/ref/imgradient.html) function.
+* Average: Mean filtering. hsize is the size of the filter, specified as a numeric scalar or vector. Use a vector to specify the number of rows and columns. If you specify a scalar, h is a square matrix. See [fspecial](https://www.mathworks.com/help/images/ref/fspecial.html) for more info.
+* Disk: Disk average. A disk-shaped averaging filter. "Radius" is the radius of the disk-shaped filter, specified as numeric scalar. See [fspecial](https://www.mathworks.com/help/images/ref/fspecial.html) for more info.
+* Laplacian: [Discrete Laplace operator](https://en.wikipedia.org/wiki/Discrete_Laplace_operator#Image_Processing) applied to the image. Alpha is the shape of the Laplacian, specified as a scalar in the range [0.0 1.0].
+* Gaussian: [Gaussian blurring](https://en.wikipedia.org/wiki/Gaussian_blur) of the image. 
 ## Custom functions
+
+For example, a critical function missing from the list of basic operations above is [median filtering](https://en.wikipedia.org/wiki/Median_filter). Median filtering can be very helpful for de-noising images.  It will be added to the GUI in coming updates, but in the meantime you can simply use the matlab function [medfilt2](https://www.mathworks.com/help/images/ref/medfilt2.html) by writing in the custom function field "@medfilt2", or "@(x) medfilt2(x,[5 5]" if you want to use a 5-by-5 filter size.
 
 # Parameters
 ## General
