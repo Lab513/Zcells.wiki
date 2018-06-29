@@ -103,9 +103,39 @@ The first 7 choices are common basic preprocessing operations:
 * Disk: Disk average. A disk-shaped averaging filter. "Radius" is the radius of the disk-shaped filter, specified as numeric scalar. See [fspecial](https://www.mathworks.com/help/images/ref/fspecial.html) for more info.
 * Laplacian: [Discrete Laplace operator](https://en.wikipedia.org/wiki/Discrete_Laplace_operator#Image_Processing) applied to the image. Alpha is the shape of the Laplacian, specified as a scalar in the range [0.0 1.0]. See [fspecial](https://www.mathworks.com/help/images/ref/fspecial.html) for more info.
 * Gaussian: [Gaussian blurring](https://en.wikipedia.org/wiki/Gaussian_blur) of the image. Sigma is the standard deviation of the Gaussian distribution, specified as a scalar or 2-element vector of positive values. If you specify a scalar, the Gaussian kernel is square. See [imgaussfilt](https://www.mathworks.com/help/images/ref/imgaussfilt.html#bunfgk6-1-sigma) for more info
-## Custom functions
+* Laplacian of Gaussian: [Laplacian of Gaussian](https://en.wikipedia.org/wiki/Blob_detection#The_Laplacian_of_Gaussian) / Mexican hat wavelet / Marr-Hildreth operator. hsize is the size of the filter, specified as a numeric scalar or vector. Use a vector to specify the number of rows and columns. If you specify a scalar, h is a square matrix. Sigma is the standard deviation of the Gaussian distribution, specified as a scalar. See [fspecial](https://www.mathworks.com/help/images/ref/fspecial.html) for more info.
 
-For example, a critical function missing from the list of basic operations above is [median filtering](https://en.wikipedia.org/wiki/Median_filter). Median filtering can be very helpful for de-noising images.  It will be added to the GUI in coming updates, but in the meantime you can simply use the matlab function [medfilt2](https://www.mathworks.com/help/images/ref/medfilt2.html) by writing in the custom function field "@medfilt2", or "@(x) medfilt2(x,[5 5]" if you want to use a 5-by-5 filter size.
+## Custom functions
+In this field, the user can specify anything that can be used as a Matlab [function handle](https://www.mathworks.com/help/matlab/matlab_prog/creating-a-function-handle.html): Either (1) directly a function handle with the '@' sign followed by the name of a function (`@functionname`), (2) an [anonymous function](https://www.mathworks.com/help/matlab/matlab_prog/anonymous-functions.html) (`@(x) functionname(x,parameter1, parameter2)` or `@(x,i) x.*i`), or (3) the path to a function file (`path/to/file.m`). The latter can also be entered by using the '...' button to the right to browse files on your disk.
+
+When providing a custom function, keep in mind the following:
+1. The function must have exactly either one or two inputs: the whole frame, or the whole frame and the frame number. 
+2. It must also have only one output: an image array of the same size as the input frame.
+
+Here are the two possible function headers if you are writing your own function file:
+```matlab
+function output_image = mymedianfilter(input_image) 
+```
+**OR**
+```matlab
+function output_image = mymedianfilter(input_image, frame_nb)
+```
+
+A word of warning though with the "custom function file" option: If you specify a custom function file, make sure that the data extraction will be performed on the same computer, and that you will not move the function file around, or the operation will likely fail during the "run through stack" function execution.
+
+### Example
+For example, a function missing from the list of basic operations above is [median filtering](https://en.wikipedia.org/wiki/Median_filter). Median filtering can be very helpful for de-noising images.  It will be added to the GUI in coming updates, but in the meantime you can simply use the matlab function [medfilt2](https://www.mathworks.com/help/images/ref/medfilt2.html) by entering `@medfilt2` in the custom function field, or `@(x) medfilt2(x,[5 5])` if you want to use a 5-by-5 filter size. Or, you could write the following function file:
+
+```matlab
+function output_image = mymedianfilter(input_image, frame_nb) 
+
+if frame_nb == 5
+  output_image = medfilt2(input_image,[4 4]);
+else
+  output_image = zeros(size(input_image));
+end
+```
+And then enter `path/to/mymedianfilter.m` in the custom function box. With this file, the median filter would only be applied for frame number 5. The other frames would be all set to 0, and they would be flushed out of the training data after the PCA.
 
 # Parameters
 ## General
