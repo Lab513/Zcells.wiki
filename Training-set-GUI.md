@@ -141,8 +141,39 @@ end
 And then enter `path/to/mymedianfilter.m` in the custom function box. With this file, the median filter would only be applied for frame number 5. The other frames would be all set to 0, and they would be flushed out of the training data after the PCA.
 
 # Parameters
-## General
-## Class-specific
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Params_GUI_RFSVM.png)
+When clicking on the "training parameters" button on the bottom right corner of the GUI, one of the two windows above will pop up, depending on whether you are on the SVM or the Random Forest branch. The left side of the window is dedicated to generic training parameters. The right side is dedicated to class-specific parameters, i.e. parameters that can differ for each class.
+
+## General parameters
+### Max memory
+The maximum memory that Matlab can dedicate to training. This only works for SVMs actually, and it must be regarded as a rough estimate of how much memory is going to be used.
+### Frames subselection
+A subsampling of the Z-stack through the Z axis. The user can use only a sub-sample of the frames in the stack for training. This is particularly useful for data augmentation and focus shifting when using large stacks for training and then switching to small stacks for training.
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/subsel.png)
+  * Use all frames: No subsampling.
+  * linear: Linear subsampling. The user specifies the number of frames to use, and that number of frames will be used with a linear spacing through the stack such that the middle frame and the first and last frame are being used.
+  * log: Logarithmic subsampling. The user specifies the number of frames to use, and that number of frames will be used with a logarithmic spacing around the middle frame in the stack such that the first and last frame in the stack are included.
+  * custom: The user specifies a series of frame indexes to use.
+
+[We recommend](https://github.com/Lab513/Zcells/wiki/Z-stacks) acquiring large Z-stacks for training, >100 frames per stack, and then training the classifiers with aggressively subsampled data (down to 10-20 frames with logarithmic subsampling), in conjunction with focus shifting. This has the advantage of "artificially" inflating the size of the training dataset, but also makes the whole process robust to variations in focus. The user can then acquire subsampled Z-stacks for prediction once the training is done (so only 10-20 frames per stack).  
+
+### Feature extraction
+* # Components after PCA: Number of components to keep after the PCA step. Typically in the 5-20 range. After you are done constructing your training set and start running the [LoadAndExtract](https://github.com/Lab513/Zcells/wiki/Training) function, the matlab console will display data loading messages, and then it will display a message like: `Variance accounted for by the first 10 components: 87.9%`. If you are not satisfied with the result (typically the higher the better, but you do not want to run into dimensionality issues), you can load the training set back up. Or, you can run an [evaluation script](https://github.com/Lab513/Zcells/wiki/Training#evaluation) on this particular value.
+* subsampling for estimation (%): If you run into memory issues during the PCA step, you can tell the LoadAndExtract function to use only a percentage of the whole dataset to run the PCA.
+
+### Focus shifting
+It is possible to specify a focus shifting "radius". Focus shifting consists in artificially augmenting the dataset by artificially shifting the Z-stack by a certain amount of stacks in Z, and appending the shifted data to the dataset for training. This greatly increases the robustness to variations in microscope focusing.
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/focus_shifting.png)
+If you specify a focus shifting radius of 3 for example, you are going to use 7 different shifting values in your training set: -3, -2, -1, 0, +1, +2, +3.
+
+We have been using radii of 1 to 6, but higher values might also work.
+
+### Parallel processing
+Allows you to parallelize training: For SVMs, this means that each class's SVM will be trained in parallel, in any of the matlab processing clusters that are set up on your system. [How to set up a cluster](https://www.mathworks.com/help/distcomp/discover-clusters-and-use-cluster-profiles.html)
+
+## Class-specific parameters
+
+Note that for the classifier parameters (SVMs/RFs), since one classifier is being trained per siblings group (see [hierarchy](#hierarchy)), most of the parameters are not class-specific but actually classifier-specific or siblings group-specific, and modifying a value for one of the siblings will modify it for all siblings.
 ### SVMs
 ### Random Forests
 
