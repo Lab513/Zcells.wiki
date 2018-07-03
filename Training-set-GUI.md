@@ -1,4 +1,6 @@
-
+|* [Main window](#main-window)
+ * [Stacks / Sets / Bundles / TIFFs](#stacks--sets-bundles-tiffs)
+|
 ***
 # Main window
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/MainSetWindow.png)
