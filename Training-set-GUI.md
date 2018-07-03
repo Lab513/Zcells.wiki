@@ -1,4 +1,6 @@
 The training set GUI (aka pixels_selection_GUI) is the interface we created for training set construction. From this interface, you can load stacks, label them, create label classes, add preprocessing operations and more. It will produce a what we call a [training set structure](https://github.com/Lab513/Zcells/wiki/Training-sets) detailing which z-pixels belong to which class as well as all training parameters. That structure can then be processed by the [LoadAndExtract](https://github.com/Lab513/Zcells/wiki/Training) function to create a dataset that the classifiers can then be trained on.
+
+Here we give a detailed description of how to use the interface.
   
 #### Table of Contents
 * [Main window](#main-window)
