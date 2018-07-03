@@ -1,3 +1,5 @@
+
+***
 # Main window
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/MainSetWindow.png)
 The main window is dedicated to the labelling of elements of interest in the z-stacks. The left part of the interface is dedicated to displaying stacks and labels. The right sidebar is dedicated to the following elements:
@@ -48,6 +50,7 @@ The "remove pixels" button behaves similarly to the "append pixels" one, except 
 Matlab's built-in region selection tool is not super user-friendly, but it gets the job done. For faster set construction, check out [morphology](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#mathematical-morphology) and [boolean](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#boolean-operations) operations. You can also use other softwares that are more "drawing friendly" like illustrator, inkscape, photoshop etc... to produce "mask" tiff files and [import them](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#other-operations). 
 
 A region can have several labels. While this would dramatically reduce the classification accuracy if the labels correspond to competing classes (or as we call them, "siblings"). However, this is to be expected in hierarchical sets, especially between parents and children. For more info on this see [hierarchy](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#hierarchy) below.
+***
 
 # Classes editing
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Edit_class_GUI.png)
@@ -88,6 +91,7 @@ Use the "show tree" button in the [classes section](#classes) of the main window
 * Import mask: import a tiff file that will specify what the regions are. You can use this feature for semi-automatically generating training sets if you have access to fluorescence images with the training stacks.
 * Export mask: Export current class regions as a tiff file.
 * Delete class: delete class.
+***
  
 # Preprocessing functions
 
@@ -139,6 +143,7 @@ else
 end
 ```
 And then enter `path/to/mymedianfilter.m` in the custom function box. With this file, the median filter would only be applied for frame number 5. The other frames would be all set to 0, and they would be flushed out of the training data after the PCA.
+***
 
 # Parameters
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Params_GUI_RFSVM.png)
@@ -198,6 +203,8 @@ Random forests require a lot less parameters.
 * Min leaf size: Minimum number of observations per tree leaf.
 
 There are of course more parameters than this, but we found that those were the most important ones to improve accuray and performance. More info can be found on Matlab's random forest function page: [TreeBagger](https://www.mathworks.com/help/stats/treebagger.html) 
+
+***
 
 # Toolbar
 ## Display
