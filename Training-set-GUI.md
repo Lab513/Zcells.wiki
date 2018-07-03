@@ -144,6 +144,8 @@ And then enter `path/to/mymedianfilter.m` in the custom function box. With this 
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Params_GUI_RFSVM.png)
 When clicking on the "training parameters" button on the bottom right corner of the GUI, one of the two windows above will pop up, depending on whether you are on the SVM or the Random Forest branch. The left side of the window is dedicated to generic training parameters. The right side is dedicated to class-specific parameters, i.e. parameters that can differ for each class.
 
+Note that you can load parameters from another set (even an SVM set if you are on the RF branch and vice-versa) by clicking the "load from set" button at the bottom right corner.
+
 ## General parameters
 ### Max memory
 The maximum memory that Matlab can dedicate to training. This only works for SVMs actually, and it must be regarded as a rough estimate of how much memory is going to be used.
@@ -172,10 +174,30 @@ We have been using radii of 1 to 6, but higher values might also work.
 Allows you to parallelize training: For SVMs, this means that each class's SVM will be trained in parallel. For random forests it means that each siblings group will be trained in parallel. You can select any of the matlab processing clusters that are set up on your system, which means you can easily offload the training to another server, cluster, or cloud-computing service. [How to set up a cluster](https://www.mathworks.com/help/distcomp/discover-clusters-and-use-cluster-profiles.html)
 
 ## Class-specific parameters
+Some of the parameters can be set specifically for each class. A generic "__default__" class is created to specify parameters that will be applied to all class unless they have been specifically set by the user.
 
 Note that for the classifier parameters (SVMs/RFs), since one classifier is being trained per siblings group (see [hierarchy](#hierarchy)), most of the parameters are not class-specific but actually classifier-specific or siblings group-specific, and modifying a value for one of the siblings will modify it for all siblings.
+
+### Subsampling 
+If you run into memory issues, or if the training time is too long, or for a number of other reasons, you might want to reduce the sampling rate of your training set: This will randomly sub-select pixels for each class. Please note that (1) because this subsampling is random it can lead to slight variations in performance between two identical training runs, (2) this subsampling happens before any further subsampling for evaluation purposes or for PCA, and (3) the actual number of z-pixels in your training dataset will be multiplied by focus shifting (i.e. for a focus shifting radius of 3, you will get 7 times the number of z-pixels). When doing random subsampling _and_ focus shifting, different z-pixels will be subsampled for each iteration of the focus shift.
+
 ### SVMs
+SVMs have a lot of parameters and I won't get into details on what each of them does, you can get that information from the Matlab SVM fitting function page: [fitcsvm](https://www.mathworks.com/help/stats/fitcsvm.html#namevaluepairarguments)
+
+In short, the SVM convergence parameters deal with training convergence. Typically I would mostly play with the Delta Gradient Tolerance and KKT tolerance, with values for the DG tol ranging from 0.001 to 0.1 in extreme cases, and KKT tol with values between 0.001 and 0.05. Basically the higher those values are the faster the training will converge, but if they are too high you well get an accuracy hit. On the other hand if you set them too low you will also overfit and get bad prediction accuracy results. There is no definitive set of values that will work, and you might have to run a couple evalutation scripts. As a rule of thumb though, if your training does not converge after hours of training, if your training set is not insanely big, you are probably overfitting. We typically train in 20 minutes to 2 hours.
+
+SVM hyper parameters deal with kernel parameters and data normalization. We typically standardize the data, use the auto estimation procedure for the Kernel scale, use a Gaussian kernel.
+
+Hyper-parameters optimization can be run using Matlab's built-in cross-validation procedure, but we actually recommend using evaluation scripts instead now. Those UI elements will probably be removed in a future update.
+
 ### Random Forests
+Random forests require a lot less parameters.
+* Number of trees: Number of classification trees to 'bag' together. We typically use 50.
+* In Bag Fraction: Fraction of input data to sample with replacement from the input data for growing each new tree.
+* Sample with replacement: 'on' to sample with replacement or 'off' to sample without replacement. If you want to sample without replacement, you need to set 'InBagFraction' to a value less than one.
+* Min leaf size: Minimum number of observations per tree leaf.
+
+There are of course more parameters than this, but we found that those were the most important ones to improve accuray and performance. More info can be found on Matlab's random forest function page: [TreeBagger](https://www.mathworks.com/help/stats/treebagger.html) 
 
 # Toolbar
 ## Image manipulation
