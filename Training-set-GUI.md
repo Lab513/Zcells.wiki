@@ -9,6 +9,7 @@ Here we give a detailed description of how to use the interface.
   * [Classes](#classes)
   * [Preprocessing](#preprocessing)
   * [Add / remove pixels (labelling)](#add--remove-pixels-labelling)
+  * [Launch training](#launch-training)
 * [Classes editing](#classes-editing)
   * [Main class attributes](#main-class-attributes)
   * [Hierarchy](#hierarchy)
@@ -87,6 +88,10 @@ The "remove pixels" button behaves similarly to the "append pixels" one, except 
 Matlab's built-in region selection tool is not super user-friendly, but it gets the job done. For faster set construction, check out [morphology](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#mathematical-morphology) and [boolean](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#boolean-operations) operations. You can also use other softwares that are more "drawing friendly" like illustrator, inkscape, photoshop etc... to produce "mask" tiff files and [import them](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#other-operations). 
 
 A region can have several labels. While this would dramatically reduce the classification accuracy if the labels correspond to competing classes (or as we call them, "siblings"). However, this is to be expected in hierarchical sets, especially between parents and children. For more info on this see [hierarchy](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#hierarchy) below.
+
+## Launch training
+Click this button when you are done constructing your training set. It will process the training set and output a training set structure that can be used to train the classifiers. :warning: Remember to save your training set using the save button first, you can not reload the GUI output afterwards using the "add Stack / Set / Bundle" button :warning:
+
 ***
 
 # Classes editing
