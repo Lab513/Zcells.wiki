@@ -200,10 +200,18 @@ Random forests require a lot less parameters.
 There are of course more parameters than this, but we found that those were the most important ones to improve accuray and performance. More info can be found on Matlab's random forest function page: [TreeBagger](https://www.mathworks.com/help/stats/treebagger.html) 
 
 # Toolbar
-## Image manipulation
+## Display
+You can zoom in and out of the image with the + and - loop tools, move around with the hand tool, and display information on a specific z-pixel with the data cursor tool. It displays image intensity levels, x and y coordinates, pixel index and the classes it belongs to.
 ## Save
-Lose past ops
+The save button allows you to save the current training set, with its training parameters, preprocessing operations, hierarchy etc... to disk. You can then load it back by using the "add Stack / Set / Bundle" button to the right. You can choose between saving a training set or a bundle by using the "file type" pop up menu at the bottom. 
+
+Please note that when you save a training set to disk, you will lose the undo/redo history, meaning that you can not revert changes on a training set that you reload.
+
 ### Training sets
+Training sets are saved to disk as MAT files. Their structure is described [here](https://github.com/Lab513/Zcells/wiki/Training-sets). If you move a training set between different computers, you will probably end up with file path errors. We tried to make it as easy as possible to correct it, and it is just a matter of specifying the new file path for the z-stacks, but it is a long and slow process. You may also need to check your Matlab parallel cluster settings.  
 
 ### Bundles
+Bundles are basically training sets that are zipped together with their Z-stack files, such that they can be moved between computers easily without having to worry about file paths. You may still need to check your Matlab parallel cluster settings, either by selecting a new cluster in the training parameters interface of our software, or by creating a parallel cluster of the same name on the new machine. If you are using custom pre-processing function files, [you may also need to reset those](#custom-functions).
+
 ## Undo/Redo
+You can undo/redo the last 10 z-pixel operations with the undo/redo arrows. The way this function is implemented is very dirty and you might run into memory problems if you use it a lot. You can just save the dataset to disk and restart the interface if it is a problem.
