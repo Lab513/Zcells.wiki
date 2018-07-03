@@ -169,7 +169,7 @@ If you specify a focus shifting radius of 3 for example, you are going to use 7 
 We have been using radii of 1 to 6, but higher values might also work.
 
 ### Parallel processing
-Allows you to parallelize training: For SVMs, this means that each class's SVM will be trained in parallel, in any of the matlab processing clusters that are set up on your system. [How to set up a cluster](https://www.mathworks.com/help/distcomp/discover-clusters-and-use-cluster-profiles.html)
+Allows you to parallelize training: For SVMs, this means that each class's SVM will be trained in parallel. For random forests it means that each siblings group will be trained in parallel. You can select any of the matlab processing clusters that are set up on your system, which means you can easily offload the training to another server, cluster, or cloud-computing service. [How to set up a cluster](https://www.mathworks.com/help/distcomp/discover-clusters-and-use-cluster-profiles.html)
 
 ## Class-specific parameters
 
