@@ -9,6 +9,8 @@ A microscope with an automated Z-stage can be used to acquire Z-stacks: By adjus
 
 We call z-pixels (also referred to somewhat interchangeably as focal signatures) vectors single pixels that were acquired at the same (x,y) coordinates throughout a stack. Our approach is to use classification algorithms, namely SVM-based and random forest techniques, on such z-pixels in order to classify images into labels of interest for simplified downstream segmentation.
 
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/Figure1.jpg)
+
 The whole process is divided into two parts: training and prediction. Training consists in, first, training sets construction based on z-stacks that are hand or semi-automatically labelled via a custom built GUI. Then, the user can train against those labelled training sets, using a vast array of possible preprocessing operations, training parameters, class hierarchy or training algorithms. 
 
 Once they are satisfied with their choice, they can move on to prediction, where newly acquired stacks, completely unlabelled, can be fed to the trained classifier and labelled automatically and further analyzed and pushed to downstream segmentation algorithms.
