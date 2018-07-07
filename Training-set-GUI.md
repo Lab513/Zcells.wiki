@@ -211,7 +211,7 @@ A subsampling of the Z-stack through the Z axis. The user can use only a sub-sam
 * subsampling for estimation (%): If you run into memory issues during the PCA step, you can tell the LoadAndExtract function to use only a percentage of the whole dataset to run the PCA.
 
 ### Focus shifting
-It is possible to specify a focus shifting "radius". Focus shifting consists in artificially augmenting the dataset by artificially shifting the Z-stack by a certain amount of stacks in Z, and appending the shifted data to the dataset for training. This greatly increases the robustness to variations in microscope focusing.
+It is possible to specify a focus shifting "radius". Focus shifting consists in artificially augmenting the dataset by artificially shifting the Z-stack by a certain amount of frames in Z, and appending the shifted data to the dataset for training. This greatly increases the robustness to variations in microscope focusing.
 ![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/focus_shifting.png)
 If you specify a focus shifting radius of 3 for example, you are going to use 7 different shifting values in your training set: -3, -2, -1, 0, +1, +2, +3.
 
