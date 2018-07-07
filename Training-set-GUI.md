@@ -130,7 +130,7 @@ Use the "show tree" button in the [classes section](#classes) of the main window
 
 ## Other operations
 * Duplicate: Create a duplicate of current class.
-* Import mask: import a tiff file that will specify what the regions are. You can use this feature for semi-automatically generating training sets if you have access to fluorescence images with the training stacks.
+* Import mask: import a tiff file that will specify what the regions are. You can use this feature for semi-automatically generating training sets if you have access to fluorescence images with the training stacks, drawing the regions with other, more user-friendly softwares, or re-use prediction down the line as a training input.
 * Export mask: Export current class regions as a tiff file.
 * Delete class: delete class.
 ***
