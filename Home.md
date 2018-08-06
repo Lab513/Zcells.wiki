@@ -9,7 +9,7 @@ The software is presented in details in Scientific Reports:
 You can download example datasets, classifiers and results from the related Zenodo archive:  
 [https://zenodo.org/record/1307781](https://zenodo.org/record/1307781)
 
-:exclamation: Please use Github's [Issues page](https://github.com/Lab513/Zcells/issues) to report bugs or ask questions about the code. Unfortunately it looks like there are problems with the email address that was used on the publication.
+:exclamation: Please use Github's [Issues system](https://github.com/Lab513/Zcells/issues) to report bugs or ask questions about the code. Unfortunately it looks like there are problems with the email address that was used on the publication.
 
 # Basic principle
 A microscope with an automated Z-stage can be used to acquire Z-stacks: By adjusting the position of a microscopy objective in the Z axis, different images at different focal points, inside a sample of interest, but also above and below it, can be captured and stored in a series of 2D images. Objects of varying sizes and compositions are known to generate different diffraction patterns. We discovered that vast amounts of information can be found about the sample being observed in those other focal planes. 
