@@ -32,4 +32,13 @@ This is the Tree structure for a training set _right before training_. See below
    * **training_set.parameters.focus_shifting**: Structure. Parameters for focus shifting (see [focus shifting](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#focus-shifting))
        * **training_set.parameters.focus_shifting.status**: Boolean. Turns focus shifting on/off.
        * **training_set.parameters.focus_shifting.radius**: Scalar integer. Focusing radius (how many frames to shift up _and_ down).
+   * **training_set.parameters.parallel_processing**: Structure. Parameters for parallel processing. (see [parallel processing](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#parallel-processing)).
+       * **training_set.parameters.parallel_processing.status**: Boolean. Turns parallel processing on/off.
+       * **training_set.parameters.parallel_processing.nbWorkers**: Scalar integer. Number of parallel workers to use in the cluster.
+       * **training_set.parameters.parallel_processing.cluster_profile**: String. Name of the cluster profile to use for parallel processing.
+   * **training_set.parameters.class_specific**: Structure. Class-specific parameters. (see [class specific parameters](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#class-specific-parameters))
+       * **training_set.parameters.class_specific.default**: structure. Default class parameters.
+           * **training_set.parameters.class_specific.default.subsample**: Scalar double. Percentage of z-pixels to keep for training. (see [Subsampling](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#subsampling))
+           * **training_set.parameters.class_specific.default.SVM**: Structure. (See [below](#training_setparametersclass_specificdefaultsvm) for this part of the tree.)
+## training_set.parameters.class_specific.default.SVM
 # Tips and tricks
