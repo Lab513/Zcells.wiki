@@ -40,5 +40,10 @@ This is the Tree structure for a training set _right before training_. See below
        * **training_set.parameters.class_specific.default**: structure. Default class parameters.
            * **training_set.parameters.class_specific.default.subsample**: Scalar double. Percentage of z-pixels to keep for training. (see [Subsampling](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#subsampling))
            * **training_set.parameters.class_specific.default.SVM**: Structure. (See [below](#training_setparametersclass_specificdefaultsvm) for this part of the tree.)
+           * **training_set.parameters.class_specific.default.OptimizeSVM**: Structure. (See [below](#training_setparametersclass_specificdefaultoptimizesvm) for this part of the tree.)
+       * **training_set.parameters.class_specific.spec**: Structure. Class-specific parameters.
+           * **training_set.parameters.class_specific.spec.[CLASS_NAME]**: Structure. This is a structure similar to training_set.parameters.class_specific.default, but only the parameters that, for class "CLASS_NAME", _differ_ from the default values are fielded. For all other parameters, the values in training_set.parameters.class_specific.default are used..
+
 ## training_set.parameters.class_specific.default.SVM
+## training_set.parameters.class_specific.default.OptimizeSVM
 # Tips and tricks
