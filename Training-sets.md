@@ -4,6 +4,8 @@ For a detailed description of the GUI and all associated functions see:
 
 # Training sets structure
 
+For more details about those parameters, see the [Training set construction GUI](https://github.com/Lab513/Zcells/wiki/Training-set-GUI) page. The parameters names are pretty transparent between the training set structure and the GUI.
+
 This is the Tree structure for a training set _right before training_. See below for differences with training set saved on disk. 
 * **training_set**: structure. Contains all manually selected pixels and training parameters.
  * **training_set.trainingpx**: structure. All fields are stack-specific data (most notably manually classified pixels)
@@ -43,7 +45,26 @@ This is the Tree structure for a training set _right before training_. See below
            * **training_set.parameters.class_specific.default.OptimizeSVM**: Structure. (See [below](#training_setparametersclass_specificdefaultoptimizesvm) for this part of the tree.)
        * **training_set.parameters.class_specific.spec**: Structure. Class-specific parameters.
            * **training_set.parameters.class_specific.spec.[CLASS_NAME]**: Structure. This is a structure similar to training_set.parameters.class_specific.default, but only the parameters that, for class "CLASS_NAME", _differ_ from the default values are fielded. For all other parameters, the values in training_set.parameters.class_specific.default are used..
+   * **training_set.parameters.feature_extraction**: Structure. Parameters for Principal Component Analysis (see [feature extraction](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#feature-extraction))
+       * **training_set.parameters.feature_extraction.nbcomponents**: Scalar integer. Number of components to keep after PCA.
+       * **training_set.parameters.feature_extraction.subsampling**: Scalar integer. Percentage of datapoints to run PCA on. This prevents memory issues for large datasets.
+   * **training_set.parameters.nbframes**: Scalar integer. Number of frames in the stacks in the dataset.
+   * **training_set.parameters.frame_processing**: Cell of structures. Contains all the preprocessing operations to perform on each frame in the stack upon loading. (see [preprocessing functions](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#preprocessing-functions) and the preprocessing function in /utilities/)
 
 ## training_set.parameters.class_specific.default.SVM
+### SVM branch
+For more details on the parameters, see [SVM parameters](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#svms) and Matlab's [fitcsvm doc page](https://www.mathworks.com/help/stats/fitcsvm.html#namevaluepairarguments)
+
+* **training_set.parameters.class_specific.default.SVM.DeltaGradientTolerance**: Scalar double. Tolerance for gradient dfference.
+* **training_set.parameters.class_specific.default.SVM.IterationLimit**: Scalar integer. Maximal number of numerical optimization iterations.
+* **training_set.parameters.class_specific.default.SVM.GapTolerance**: Scalar double. Feasibility gap tolerance.
+* **training_set.parameters.class_specific.default.SVM.ShrinkagePeriod**: Scalar integer. Number of iterations between reductions of active set.
+* **training_set.parameters.class_specific.default.SVM.**
+
+* **training_set.parameters.class_specific.default.SVM.**
+
+* **training_set.parameters.class_specific.default.SVM.**
+* **training_set.parameters.class_specific.default.SVM.**
+* **training_set.parameters.class_specific.default.SVM.**
 ## training_set.parameters.class_specific.default.OptimizeSVM
 # Tips and tricks
