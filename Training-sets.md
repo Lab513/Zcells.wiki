@@ -4,4 +4,32 @@ For a detailed description of the GUI and all associated functions see:
 
 # Training sets structure
 
+This is the Tree structure for a training set _right before training_. See below for differences with training set saved on disk. 
+* **training_set**: structure. Contains all manually selected pixels and training parameters.
+ * **training_set.trainingpx**: structure. All fields are stack-specific data (most notably manually classified pixels)
+   *  **training_set.trainingpx.[STACK_NAME]**: structure. One such structure is created for each stack loaded through the GUI.
+       * **training_set.trainingpx.[STACK_NAME].stackvarname**: string. Name of the stack variable in the MAT file (usually 'stack').
+       * **training_set.trainingpx.[STACK_NAME].mfile**: MatFile. MatFile i/o object to the stack file. (will be reloaded from path if throws error).
+           * **training_set.trainingpx.[STACK_NAME].pixel**: Structure. Selected z-pixels for each class.
+               * **training_set.trainingpx.[STACK_NAME].pixel.[CLASS_NAME]**: Vector of pixel indexes. Selected pixels in the image for class "CLASS_NAME". May not exist if no pixels of this class selected.
+       * **training_set.trainingpx.[STACK_NAME].path**: String. Path to Stack MAT file.
+       * **training_set.trainingpx.[STACK_NAME].nbframes**: Scalar integer. Number of frames in the stack.
+       * **training_set.trainingpx.[STACK_NAME].currentframe_nb**: Scalar integer. Number of current frame displayed (GUI-specific)
+       * **training_set.trainingpx.[STACK_NAME].currentframe**: Grayscale Image. Current frame displayed (GUI-specific).
+       * **training_set.trainingpx.[STACK_NAME].currentframeRGB**: RGB Image. Current frame displayed (GUI-specific).
+       * **training_set.trainingpx.[STACK_NAME].preloaded_fr**: Normally empty (GUI-specific).
+ * **training_set.rgbmap**: Nx3 double array. Colors for all classes in the training set. (Same order as classnames).
+ * **training_set.classnames**: N cell of strings. Names of all classes in the training set. (Same order as rgbmap).
+ * **training_set.hierarchy**: Structure. Describes the hierarchy between the classes in the training set.
+   * **training_set.hierarchy.[CLASS_NAME]**: String. Name of the parent class for class "CLASS_NAME". Classes without parent are top-level classes.
+ * **training_set.parameters**: Structure. Details training parameters.
+   * **training_set.parameters.maxmemUse**: Scalar double. GB of memory to use for training (SVMs).
+   * **training_set.parameters.frames_subselection**: Structure. Parameters for subsampling of frames in the stack. (see [frames subselection](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#frames-subselection))
+       * **training_set.parameters.frames_subselection.type**: String. Selects subselection type. Valid values are 'all', 'log', 'lin', and 'custom'.
+       * **training_set.parameters.frames_subselection.nbframes_linlog**: Scalar integer. Number of frames to keep (in case of linear or log subselection) .
+       * **training_set.parameters.frames_subselection.custom_set**: Vector of integers. Indexes of the frames to use in the stack. (In case of custom subselection).
+       * **training_set.parameters.frames_subselection.frames**: Vector of integers. Processed subselection (as produced by the function "process_framessubselection" in /utilities/).
+   * **training_set.parameters.focus_shifting**: Structure. Parameters for focus shifting (see [focus shifting](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#focus-shifting))
+       * **training_set.parameters.focus_shifting.status**: Boolean. Turns focus shifting on/off.
+       * **training_set.parameters.focus_shifting.radius**: Scalar integer. Focusing radius (how many frames to shift up _and_ down).
 # Tips and tricks
