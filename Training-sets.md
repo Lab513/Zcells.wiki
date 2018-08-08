@@ -60,11 +60,10 @@ For more details on the parameters, see [SVM parameters](https://github.com/Lab5
 * **training_set.parameters.class_specific.default.SVM.GapTolerance**: Scalar double. Feasibility gap tolerance.
 * **training_set.parameters.class_specific.default.SVM.ShrinkagePeriod**: Scalar integer. Number of iterations between reductions of active set.
 * **training_set.parameters.class_specific.default.SVM.**
-
+* **training_set.parameters.class_specific.default.SVM.**
+* **training_set.parameters.class_specific.default.SVM.**
+* **training_set.parameters.class_specific.default.SVM.**
 * **training_set.parameters.class_specific.default.SVM.**
 
-* **training_set.parameters.class_specific.default.SVM.**
-* **training_set.parameters.class_specific.default.SVM.**
-* **training_set.parameters.class_specific.default.SVM.**
 ## training_set.parameters.class_specific.default.OptimizeSVM
 # Tips and tricks
