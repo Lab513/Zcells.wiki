@@ -59,11 +59,23 @@ For more details on the parameters, see [SVM parameters](https://github.com/Lab5
 * **training_set.parameters.class_specific.default.SVM.IterationLimit**: Scalar integer. Maximal number of numerical optimization iterations.
 * **training_set.parameters.class_specific.default.SVM.GapTolerance**: Scalar double. Feasibility gap tolerance.
 * **training_set.parameters.class_specific.default.SVM.ShrinkagePeriod**: Scalar integer. Number of iterations between reductions of active set.
-* **training_set.parameters.class_specific.default.SVM.**
-* **training_set.parameters.class_specific.default.SVM.**
-* **training_set.parameters.class_specific.default.SVM.**
-* **training_set.parameters.class_specific.default.SVM.**
-* **training_set.parameters.class_specific.default.SVM.**
+* **training_set.parameters.class_specific.default.SVM.KKTTolerance**: Scalar double. Karush-Kuhn-Tucker complementarity conditions violation tolerance.
+* **training_set.parameters.class_specific.default.SVM.KernelFunction**: String. Kernel function.
+* **training_set.parameters.class_specific.default.SVM.KernelScale**: Scalar double or string.  Kernel scale parameter.
+* **training_set.parameters.class_specific.default.SVM.PolynomialOrder**: Scalar integer. Polynomial kernel function order
+* **training_set.parameters.class_specific.default.SVM.Standardize**: Boolean. Flag to standardize predictor data.
+* **training_set.parameters.class_specific.default.SVM.BoxConstraint**: Scalar double. Box constraint.
+
+### Random forest branch
+For more details on those parameters, see see [Random forest parameters](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#random-forests) and Matlab's [Treebagger doc page](https://www.mathworks.com/help/stats/treebagger.html)
+
+Note: Even though this is the random forest page, the parameters are still nested in training_set.parameters.class_specific.default.SVM. This 'SVM' field should be regarded as a 'classifier parameters' field. We kept the name 'SVM' for historical reasons and for backward compatibility with older training sets.
+
+* **training_set.parameters.class_specific.default.SVM.NumTrees**: Scalar integer. Number of trees to bag together.
+* **training_set.parameters.class_specific.default.SVM.InBagFraction**: Scalar double. Fraction of input data to sample with replacement from the input data for growing each new tree.
+* **training_set.parameters.class_specific.default.SVM.MinLeafSize**: Scalar integer. Minimum number of observations per tree leaf.
+* **training_set.parameters.class_specific.default.SVM.SampleWithReplacement**: String. 'on' to sample with replacement or 'off' to sample without replacement.
+
 
 ## training_set.parameters.class_specific.default.OptimizeSVM
 # Tips and tricks
