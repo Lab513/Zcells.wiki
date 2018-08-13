@@ -78,15 +78,21 @@ Note: Even though this is the random forest page, the parameters are still neste
 
 
 ## training_set.parameters.class_specific.default.OptimizeSVM
+This field and its substructure is only valid for the SVM branch. It specifies parameters over which to perform an optimization procedure that is featured into Matlab's fitcsvm function. However, because of the structure of our SVM approach (hybrid Hierarchical and Winner-takes-all), we now recommend using the [evaluation procedure](https://github.com/Lab513/Zcells/wiki/Training#evaluation) that we wrote.  
 
 For more details, see [matlab's fitcsvm parameters optimization](https://www.mathworks.com/help/stats/fitcsvm.html#d119e315707).
 
 * **training_set.parameters.class_specific.default.OptimizeSVM.KernelFunction**: Cell array of strings. Names of the kernel functions to try for optimization.
 * **training_set.parameters.class_specific.default.OptimizeSVM.KernelScale**: Structure. Parameters for kernel scale optimization.
- * **training_set.parameters.class_specific.default.OptimizeSVM.KernelScale.Optimize**: Boolean. Turns optimization on/off for Kernel scale.
- * **training_set.parameters.class_specific.default.OptimizeSVM.KernelScale.Range**: vector of 2 doubles. Range of kernel scale values for optimization.
+  * **training_set.parameters.class_specific.default.OptimizeSVM.KernelScale.Optimize**: Boolean. Turns optimization on/off for Kernel scale.
+  * **training_set.parameters.class_specific.default.OptimizeSVM.KernelScale.Range**: vector of 2 doubles. Range of kernel scale values for optimization.
 * **training_set.parameters.class_specific.default.OptimizeSVM.PolynomialOrder**: Structure. Parameters for polynomial kernel order optimization.
- * **training_set.parameters.class_specific.default.OptimizeSVM.PolynomialOrder.Optimize**: Boolean. Turns optimization on/off for polynomial order.
- * **training_set.parameters.class_specific.default.OptimizeSVM.PolynomialOrder.Range**: Vector of 2 integers. Range of Polynomial order values to try for optimization
+  * **training_set.parameters.class_specific.default.OptimizeSVM.PolynomialOrder.Optimize**: Boolean. Turns optimization on/off for polynomial order.
+  * **training_set.parameters.class_specific.default.OptimizeSVM.PolynomialOrder.Range**: Vector of 2 integers. Range of Polynomial order values to try for optimization
+* **training_set.parameters.class_specific.default.OptimizeSVM.Standardize**: Structure. Parameters for optimization of standardization.
+  * **training_set.parameters.class_specific.default.OptimizeSVM.Standardize.Optimize**: Boolean. Turns optimization on/off for standardization. (Since 'Standardize is a boolean parameter, there is no range to define)
+* **training_set.parameters.class_specific.default.OptimizeSVM.BoxConstraint**: Structure. Parameters for optimization of the Box Constraint.
+  * **training_set.parameters.class_specific.default.OptimizeSVM.BoxConstraint.Optimize**: Boolean. Turns optimization on/off for Box constraint.
+  * **training_set.parameters.class_specific.default.OptimizeSVM.BoxConstraint.Range**: Vector of 2 doubles. Range of values to try for optimization for the Box Constraint.
 
 # Tips and tricks
