@@ -69,7 +69,7 @@ For more details on the parameters, see [SVM parameters](https://github.com/Lab5
 ### Random forest branch
 For more details on those parameters, see [Random forest parameters](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#random-forests) and Matlab's [Treebagger doc page](https://www.mathworks.com/help/stats/treebagger.html)
 
-Note: Even though this is the random forest page, the parameters are still nested in training_set.parameters.class_specific.default.SVM. This 'SVM' field should be regarded as a 'classifier parameters' field. We kept the name 'SVM' for historical reasons and for backward compatibility with older training sets.
+Note: Even though this is specific to the random forest branch, the parameters are still nested in training_set.parameters.class_specific.default.**SVM**. This 'SVM' field should be regarded as a 'classifier parameters' field. We kept the name 'SVM' for historical reasons and for backward compatibility with older training sets.
 
 * **training_set.parameters.class_specific.default.SVM.NumTrees**: Scalar integer. Number of trees to bag together.
 * **training_set.parameters.class_specific.default.SVM.InBagFraction**: Scalar double. Fraction of input data to sample with replacement from the input data for growing each new tree.
