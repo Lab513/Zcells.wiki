@@ -96,4 +96,16 @@ For more details, see [matlab's fitcsvm parameters optimization](https://www.mat
   * `training_set.parameters.class_specific.default.OptimizeSVM.BoxConstraint.Optimize`: Boolean. Turns optimization on/off for Box constraint.
   * `training_set.parameters.class_specific.default.OptimizeSVM.BoxConstraint.Range`: Vector of 2 doubles. Range of values to try for optimization for the Box Constraint.
 
+## Differences between training_set variable saved to disk and training_set variable after GUI
+The structure described above is the one fed into the LoadAndExtract function downstream of training set construction (see [Training](https://github.com/Lab513/Zcells/wiki/Training). When a training_set is saved to disk through the GUI to be reloaded through the GUI again later, the structure is slightly different, which means _you cannot load a training set saved to disk into memory and feed it directly into the LoadAndExtract function_. 
+
+There are two very minor differences in the structure, described below. It is frustrating that those two differences persist and make the whole process more cumbersome than it should be, but unfortunately changing either structure to match the other one would require a significant amount of testing to make sure that the change in structure does not create errors in either the GUI or the LoadAndExtract function. I am working on quick and dirty fix for that for version 1.1.
+
+I'm going to refer to the two different structures as _disk sets_ and _post-GUI sets_ below. The one described on this page is the _post-GUI sets_ structure.
+
+* The first difference is that the field `training_set.parameters` in the _post-GUI sets_ is named `training_set.training_params` in the _disk sets_.
+* The second difference is that the field `training_set.parameters.frame_processing` is moved up one level in the structure and becomes `training_set.frame_processing`.
+
+And that's it! I know it's ridiculous to have such minor differences make the whole process of training on disk-saved sets a lot more cumbersome, but I will write a small function to fix this.
+
 # Tips and tricks
