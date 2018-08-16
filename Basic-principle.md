@@ -1,3 +1,5 @@
+We describe the basic steps to follow in the `training_script.m` and `prediction_script.m` Matlab scripts. You can use the training sets and stacks from out [Zenodo archive](https://zenodo.org/record/1307781) for testing purposes, or you can use [your own Z-stacks](https://github.com/Lab513/Zcells/wiki/Z-stacks).
+
 # Z-pixels and signatures
 We define z-pixels as the pixel intensity of a certain pixel throughout all frames in one Z-stack. We noted that, depending on the object being observed, the "signature" of that z-pixel would differ. The basic idea is that by manually labelling z-pixels in z-stacks and then feeding those training sets into machine learning classifiers, we are able to then predict labelling of other datasets for image segmentation purposes.
 
