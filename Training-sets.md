@@ -106,6 +106,6 @@ I'm going to refer to the two different structures as _disk sets_ and _post-GUI 
 * The first difference is that the field `training_set.parameters` in the _post-GUI sets_ is named `training_set.training_params` in the _disk sets_.
 * The second difference is that the field `training_set.parameters.frame_processing` is moved up one level in the structure and becomes `training_set.frame_processing`.
 
-And that's it! I know it's ridiculous to have such minor differences make the whole process of training on disk-saved sets a lot more cumbersome, but I will write a small function to fix this.
+And that's it! I know it's ridiculous to have such minor differences make the whole process of training on disk-saved sets a lot more cumbersome, but I will try to fix this.
 
 # Tips and tricks
