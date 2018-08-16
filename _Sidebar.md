@@ -5,6 +5,7 @@
   * [SVMs / Random Forests](https://github.com/Lab513/Zcells/wiki/SVMs-&-Random-Forests)
   * [Training sets](https://github.com/Lab513/Zcells/wiki/Training-sets)
     * [Training set construction GUI](https://github.com/Lab513/Zcells/wiki/Training-set-GUI)
+    * [Training sets structure](https://github.com/Lab513/Zcells/wiki/Training-sets-structure)
   * [Training](https://github.com/Lab513/Zcells/wiki/Training)
   * [Prediction](https://github.com/Lab513/Zcells/wiki/Prediction)
     * [Prediction GUI](https://github.com/Lab513/Zcells/wiki/Prediction-GUI)
