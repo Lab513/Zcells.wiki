@@ -1,5 +1,7 @@
 * [Main structure](#main-structure)
-* [Differences between training set saved to disk and after GUI](#differences-between-training_set-variable-saved-to-disk-and-training_set-variable-after-gui)
+* [training_set.parameters.class_specific.default.SVM](#training_setparametersclass_specificdefaultsvm)
+* [training_set.parameters.class_specific.default.OptimizeSVM](#training_setparametersclass_specificdefaultoptimizesvm)
+* [Differences between training_set saved to disk and after GUI](#differences-between-training_set-variable-saved-to-disk-and-training_set-variable-after-gui)
 
 # Main structure
 
