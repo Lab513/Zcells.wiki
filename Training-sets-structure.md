@@ -1,4 +1,4 @@
-Main structure
+# Main structure
 
 For more details about those parameters, see the [Training set construction GUI](https://github.com/Lab513/Zcells/wiki/Training-set-GUI) page. The parameters names are pretty transparent between the training set structure and the GUI.
 
