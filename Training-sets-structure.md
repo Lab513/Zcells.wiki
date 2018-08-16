@@ -1,3 +1,6 @@
+* [Main structure](#main-structure)
+* [Differences between training set saved to disk and after GUI](#differences-between-training_set-variable-saved-to-disk-and-training_set-variable-after-gui)
+
 # Main structure
 
 For more details about those parameters, see the [Training set construction GUI](https://github.com/Lab513/Zcells/wiki/Training-set-GUI) page. The parameters names are pretty transparent between the training set structure and the GUI.
