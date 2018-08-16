@@ -1,3 +1,5 @@
+This page describes how the training_set variable is structured. It contains all the parameters necessary for training an SVM or a Random Forest classifier. With this description, one can [evaluate](https://github.com/Lab513/Zcells/wiki/Training#evaluation) different parameter settings and try to optimize their results.
+
 * [Main structure](#main-structure)
 * [training_set.parameters.class_specific.default.SVM](#training_setparametersclass_specificdefaultsvm)
 * [training_set.parameters.class_specific.default.OptimizeSVM](#training_setparametersclass_specificdefaultoptimizesvm)
