@@ -5,6 +5,9 @@ The size of the formatted matrix will be Z × D.
 
 Then, Principal Component Analysis is be applied to the dataset, and only the first P components ([the user chooses P](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#feature-extraction)) will be kept to reduce the dimensionality of the dataset. Note that [you can set a subsampling rate](https://github.com/Lab513/Zcells/wiki/Training-set-GUI#feature-extraction) so that the PCA is only applied to a subset of observations, which reduces the memory footprint of the operation.
 
+![](https://github.com/Lab513/Zcells/blob/gh-wiki/img/formatted_data.png)
+Above an example, with 3 preprocessing operations, 3 stacks in the set, and a focusing radius of 0.
+
 The function will return:
 1. A structure variable (normally simply named `data`) containing two fields: `data.components`,a Z×P Matrix of doubles containing the formatted data after PCA, and `data.labels`, containing the class index labels of each row in the `data.components` matrix.
 2. Another structure variable (normally named `pcavals`) that contains the information necessary to redo the PCA processing on other data at the prediction stage.
@@ -25,3 +28,4 @@ The `evalparams` function can swap any field of the [training set structure](htt
 The user can specify a number of parameter changes to evaluate by specifying, in the `evaluate` cell variable, other cells that contain key-value arguments that specify what field to change (key string) and the new value (value). Each of those new sets of changes to do to the training set must be specified as a K×2 cell: K key-value changes for each field you want to change, and 2 elements for each field to change: The key and the value.
 
 # Save trained classifier
+The saveTrainedSet function will save a training set to disk (only after it has finished training). It returns a false flag if the training is not finished. The saved trained set contains all the information to predict on completely new stacks.
